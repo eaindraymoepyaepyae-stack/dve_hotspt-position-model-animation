@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>&lt;model-viewer&gt; template</title>
+    <meta charset="utf-8">
+    <meta name="description" content="&lt;model-viewer&gt; template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <!-- <model-viewer> HTML element -->
+    <model-viewer src="model_animation.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" camera-orbit="-38.74deg 84deg 0.8176m" field-of-view="30deg" id="gear">
+      <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+      </div>
+      <button slot="ar-button" id="ar-button">
+          View in your space
+      </button>
+      <div id="ar-prompt">
+          <img src="ar_hand_prompt.png">
+      </div>
+
+           <div style="position:absolute; bottom:0px; left:0px">
+           <button onClick="playModel()">click to play</button>
+           </div>
+<div class="view-controls">
+  <button onclick="setOrbit('325.6deg 81.55deg 0.8176m')">Front</button>
+  <button onclick="setOrbit('321.9deg 0.4096deg 0.8176m')">Top</button>
+  <button onclick="setOrbit('322.7deg 148.3deg 0.8176m')">Bottom</button>
+</div>
+
+<button class="Hotspot"
+  slot="hotspot-4"
+  data-position="-0.009503381007763989m 0.10999072265625m 0.0373959438474554m"
+  data-normal="0m 1m 2.220446049250313e-16m"
+  data-visibility-attribute="visible"
+  onmouseover="addhotspot1()"
+  onmouseout="removehotspot1()">
+
+  <div class="HotspotAnnotation" id="label1" style="visibility:hidden;">
+    Cover
+  </div>
+
+</button>
+
+<button class="Hotspot"
+  slot="hotspot-5"
+  data-position="-0.09589056324370462m 0.038402636728721656m 0.1195m"
+  data-normal="0m -2.220446049250313e-16m 1m"
+  data-visibility-attribute="visible"
+  onmouseover="addhotspot2()"
+  onmouseout="removehotspot2()">
+  <div class="HotspotAnnotation" id="label2" style="visibility:hidden;">Base</div>
+</button>
+
+<button class="Hotspot"
+  slot="hotspot-7"
+  data-position="0.0021640855803467945m 0.07842982773103019m -0.12019755296369039m"
+  data-normal="0m -0.18948686650572205m -0.9818832554951953m"
+  data-visibility-attribute="visible"
+  onmouseover="addhotspot3()"
+  onmouseout="removehotspot3()">
+  <div class="HotspotAnnotation" id="label3" style="visibility:hidden;">Hinge</div>
+</button>
+</model-viewer>
+
+<script>
+  function setOrbit(orbit) {
+    document.getElementById('gear').cameraOrbit = orbit;
+  }
+</script>
+
+<script>
+  function playModel()
+  {document.getElementById('gear').play({ repetitions: 0, pingpong: true});}  </script>
+<script>
+  function addhotspot1(){ document.getElementById("label1").style.visibility = "visible"; }
+  function removehotspot1(){ document.getElementById("label1").style.visibility = "hidden"; }
+
+  function addhotspot2(){ document.getElementById("label2").style.visibility = "visible"; }
+  function removehotspot2(){ document.getElementById("label2").style.visibility = "hidden"; }
+
+  function addhotspot3(){ document.getElementById("label3").style.visibility = "visible"; }
+  function removehotspot3(){ document.getElementById("label3").style.visibility = "hidden"; }
+</script>  
+
+  
+    <script src="script.js"></script>
+    <!-- Loads <model-viewer> for browsers: -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  </body>
+</html>
